@@ -1,0 +1,33 @@
+CXX = g++
+CXXFLAGS = -Wall -ansi -pedantic -g -O0
+
+#PROG = test_argc_argv
+#SOURCES = test_argc_argv.cpp
+#PROG = test_options
+#SOURCES = option.cpp tab_options.cpp test_options.cpp
+#HEADERS = option.h tab_options.h 
+PROG = checksum
+SOURCES = checksum.cpp test-checksum.cpp
+HEADERS = checksum.h 
+
+all: $(PROG)
+
+
+.cpp.o:
+	$(CXX) $(CXXFLAGS) $< -c
+
+$(PROG): $(SOURCES:.cpp=.o)
+	$(CXX) $^ -o $@
+
+clean:
+	rm -f $(SOURCES:.cpp=.o)
+	rm -f "$(PROG)"
+	rm -f *~
+
+checksum.o: checksum.cpp checksum.h
+test-checksum.o: checksum.h test-checksum.cpp
+
+(draw-solid-line (make-posn (posn-x pos1) (posn-y pos1)) (make-posn (posn-x pos1) (posn-y pos)))
+  (draw-solid-line (make-posn (posn-x pos1) (posn-y pos1)) (make-posn (posn-x pos) (posn-y pos1)))
+  (draw-solid-line (make-posn (posn-x pos) (posn-y pos)) (make-posn (posn-x pos) (posn-y pos1)))
+  (draw-solid-line (make-posn (posn-x pos) (posn-y pos)) (make-posn (posn-x pos1) (posn-y pos)))
